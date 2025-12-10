@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RollerCoin Türkiye - Oyunla Kripto Kazan!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .light-effect {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: floatLight 20s infinite ease-in-out;
+        }
+
+        .light-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.3), transparent);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .light-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent);
+            top: 50%;
+            right: -150px;
+            animation-delay: 5s;
+        }
+
+        .light-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent);
+            bottom: -100px;
+            left: 30%;
+            animation-delay: 10s;
+        }
+
+        .light-4 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent);
+            top: 30%;
+            left: 20%;
+            animation-delay: 15s;
+        }
+
+        .light-5 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.3), transparent);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 8s;
+        }
+
+        @keyframes floatLight {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(100px, -100px) scale(1.2);
+            }
+            50% {
+                transform: translate(-100px, 100px) scale(0.8);
+            }
+            75% {
+                transform: translate(150px, 50px) scale(1.1);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleFloat 15s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .loader {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .loader-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid transparent;
+            animation: spin 1.5s linear infinite;
+        }
+
+        .loader-circle:nth-child(1) {
+            border-top-color: #fff;
+            animation-delay: 0s;
+        }
+
+        .loader-circle:nth-child(2) {
+            border-right-color: #ffd700;
+            animation-delay: 0.3s;
+        }
+
+        .loader-circle:nth-child(3) {
+            border-bottom-color: #00ff88;
+            animation-delay: 0.6s;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 30px;
+            font-size: 2em;
+            font-weight: bold;
+            animation: colorChange 2s infinite;
+        }
+
+        @keyframes colorChange {
+            0%, 100% { color: #fff; }
+            25% { color: #ffd700; }
+            50% { color: #00ff88; }
+            75% { color: #ff6b9d; }
+        }
+
+        .loading-dots span {
+            animation: blink 1.4s infinite;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        #main-content {
+            display: none;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowShift 3s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
+        }
+
+        @keyframes rainbowShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border-radius: 25px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border-radius: 25px;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: -1;
+            filter: blur(10px);
+        }
+
+        .nav-links a:hover::before {
+            opacity: 0.5;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffd700, #00ff88, #ff6b9d, #00d4ff, #ff00ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowText 4s ease infinite;
+            filter: drop-shadow(0 0 30px rgba(255,255,255,0.8));
+        }
+
+        @keyframes rainbowText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .cta-button {
+            padding: 20px 50px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+            background-size: 400% 400%;
+            border-radius: 50px;
+            z-index: -2;
+            animation: borderGlow 3s ease infinite;
+            filter: blur(15px);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 400% 400%;
+            border-radius: 50px;
+            z-index: -1;
+            animation: borderGlow 3s ease infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 40px rgba(240, 147, 251, 0.6), 0 0 60px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #00d4ff 0%, #00ff88 100%);
+            color: white;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.6), 0 0 60px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-telegram {
+            background: linear-gradient(45deg, #0088cc 0%, #00aaff 100%);
+            color: white;
+            box-shadow: 0 0 40px rgba(0, 136, 204, 0.6), 0 0 60px rgba(0, 170, 255, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 60px currentColor, 0 0 80px currentColor;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 1s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 400% 400%;
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: 0.3s;
+            animation: borderGlow 3s ease infinite;
+            filter: blur(20px);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,255,255,0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 20px currentColor);
+            animation: iconPulse 2s ease infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* Crypto Section */
+        .crypto-section {
+            text-align: center;
+            margin: 80px 0;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crypto-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .crypto-logos {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .crypto-logo {
+            font-size: 5em;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px currentColor);
+            transition: 0.3s;
+        }
+
+        .crypto-logo:hover {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .crypto-logo:nth-child(1) { 
+            animation-delay: 0s;
+            color: #f7931a;
+        }
+        .crypto-logo:nth-child(2) { 
+            animation-delay: 0.5s;
+            color: #627eea;
+        }
+        .crypto-logo:nth-child(3) { 
+            animation-delay: 1s;
+            color: #c2a633;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            padding: 60px;
+            border-radius: 30px;
+            margin: 40px 0;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: slideLight 3s infinite;
+        }
+
+        @keyframes slideLight {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .info-section h2 {
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            text-align: center;
+        }
+
+        .info-section p {
+            font-size: 1.2em;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255,215,0,0.8);
+        }
+
+        /* Steps Section */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .step {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: 0.3s;
+            filter: blur(15px);
+        }
+
+        .step:hover::before {
+            opacity: 1;
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .step-number {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 80px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(255,255,255,0.1);
+        }
+
+        footer p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            h1 { font-size: 2em; }
+            .subtitle { font-size: 1.2em; }
+            .cta-button { 
+                padding: 15px 30px; 
+                font-size: 1em;
+                width: 100%;
+                max-width: 350px;
+            }
+            .feature-card { padding: 25px; }
+            .info-section { padding: 25px; }
+            .crypto-logo { font-size: 3em; }
+            .light-effect { 
+                width: 150px !important; 
+                height: 150px !important;
+                filter: blur(60px);
+            }
+            .step { padding: 25px; }
+            .hero { padding: 40px 20px; }
+            .crypto-section { padding: 40px 20px; }
+            h2 { font-size: 1.8em !important; }
+            .icon { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="light-effect light-1"></div>
+        <div class="light-effect light-2"></div>
+        <div class="light-effect light-3"></div>
+        <div class="light-effect light-4"></div>
+        <div class="light-effect light-5"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+        </div>
+        <div class="loading-text">
+            Yükleniyor<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="logo">🎮 RollerCoin TR</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#anasayfa">🏠 Ana Sayfa</a></li>
+                    <li><a href="#ozellikler">Özellikler</a></li>
+                    <li><a href="#nasil">Nasıl Başlarım?</a></li>
+                    <li><a href="#telegram">Telegram</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero" id="anasayfa">
+                <h1>🎮 RollerCoin Türkiye 🚀</h1>
+                <p class="subtitle">Oyun Oynayarak Gerçek Kripto Para Kazan!</p>
+                <div class="cta-buttons">
+                    <a href="https://rollercoin.com/?r=m37p6pp2" class="cta-button btn-primary" target="_blank">
+                        ⚡ ŞİMDİ BAŞLA - ÜCRETSİZ!
+                    </a>
+                    <a href="https://t.me/rollertap_bot?start=8197921729" class="cta-button btn-secondary" target="_blank">
+                        🎯 RollerTap Oyna
+                    </a>
+                    <a href="https://t.me/rollercointurkiyetr" class="cta-button btn-telegram" target="_blank">
+                        💬 Telegram Grubuna Katıl
+                    </a>
+                </div>
+            </section>
+
+            <!-- Crypto Logos -->
+            <div class="crypto-section">
+                <h2 style="font-size: 3em; margin-bottom: 30px;">Kazanabileceğiniz Kriptolar</h2>
+                <div class="crypto-logos">
+                    <span class="crypto-logo" title="Bitcoin">₿</span>
+                    <span class="crypto-logo" title="Ethereum">Ξ</span>
+                    <span class="crypto-logo" title="Dogecoin">Ð</span>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <section id="ozellikler">
+                <h2 style="text-align: center; font-size: 3em; margin: 60px 0 40px;">Neden RollerCoin?</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <span class="icon">🎯</span>
+                        <h2>Eğlenceli Oyunlar</h2>
+                        <p>20'den fazla farklı mini oyun! Her oyun oynadıktan sonra mining gücünüzü artırın ve kripto kazanın.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="icon">💰</span>
+                        <h2>Gerçek Kripto Kazan</h2>
+                        <p>Bitcoin, Ethereum ve Dogecoin kazanın. Tüm kazançlar gerçek ve çekilebilir!</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="icon">🆓</span>
+                        <h2>Tamamen Ücretsiz</h2>
+                        <p>Hiçbir yatırım gerekmiyor! Kayıt olun ve hemen oynamaya başlayın.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="icon">⚙️</span>
+                        <h2>Sanal Mining</h2>
+                        <p>Kendi sanal veri merkezinizi kurun ve otomatik olarak kripto para üretin!</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="icon">🤝</span>
+                        <h2>Referans Programı</h2>
+                        <p>Arkadaşlarınızı davet edin ve onların kazançlarından %10 bonus alın!</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="icon">🏆</span>
+                        <h2>Rekabet ve Sıralama</h2>
+                        <p>Diğer oyuncularla yarışın ve liderlik tablosunda yükselın!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <h2>🚀 RollerCoin Nedir?</h2>
+                <p>RollerCoin, dünyanın ilk <span class="highlight">oyun tabanlı kripto mining simülatörü</span>dür. Burada pahalı ekipman veya teknik bilgi olmadan kripto para kazanabilirsiniz!</p>
+                <p>Sadece <span class="highlight">oyun oynayın</span>, mining gücünüzü artırın ve gerçek Bitcoin, Ethereum veya Dogecoin kazanın. Platformda 20'den fazla farklı oyun var ve her gün yenileri ekleniyor.</p>
+                <p>Kendi sanal veri merkezinizi kurup geliştirebilirsiniz. ASIC ve GPU gibi sanal ekipmanlar alarak mining gücünüzü daha da artırın!</p>
+                <p>RollerCoin sadece bir oyun değil, aynı zamanda <span class="highlight">blockchain teknolojisi ve kripto para</span> dünyasını öğrenmenin eğlenceli bir yolu!</p>
+            </div>
+
+            <!-- Steps -->
+            <section id="nasil">
+                <h2 style="text-align: center; font-size: 3em; margin: 60px 0 40px;">💎 Nasıl Başlarım?</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Kayıt Ol</h3>
+                        <p>Yukarıdaki butona tıklayarak ücretsiz kayıt olun</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Oyun Seç</h3>
+                        <p>İstediğiniz oyunu seçin ve oynamaya başlayın</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Güç Artır</h3>
+                        <p>Mining gücünüzü artırın ve ekipman satın alın</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Kripto Kazan</h3>
+                        <p>Gerçek kripto para kazanın ve çekin!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Telegram Section -->
+            <div class="info-section" id="telegram" style="background: rgba(0, 136, 204, 0.2);">
+                <h2>📱 Telegram Topluluğumuza Katılın!</h2>
+                <p style="text-align: center;">Türk oyuncularla tanışın, ipuçları paylaşın ve en son haberleri öğrenin!</p>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://t.me/rollercointurkiyetr" class="cta-button btn-telegram" target="_blank">
+                        💬 Telegram Grubuna Katıl
+                    </a>
+                </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div style="text-align: center; margin: 80px 0;">
+                <h2 style="font-size: 3em; margin-bottom: 30px;">Hazır mısın? 🚀</h2>
+                <div class="cta-buttons">
+                    <a href="https://rollercoin.com/?r=m37p6pp2" class="cta-button btn-primary" target="_blank">
+                        🎁 ŞİMDİ BAŞLA VE BONUS KAZAN!
+                    </a>
+                    <a href="https://t.me/rollertap_bot?start=8197921729" class="cta-button btn-secondary" target="_blank">
+                        🎮 RollerTap'ı Dene
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>⭐ RollerCoin Türkiye - Geleceğini Oyunla Kur! ⭐</p>
+            <p style="margin-top: 20px; opacity: 0.8;">Tamamen Ücretsiz | Gerçek Kripto | Global Oyuncu Topluluğu</p>
+            <p style="margin-top: 20px; opacity: 0.6;">🇹🇷 Türk Oyuncular İçin Özel Topluluk</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            createParticles();
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            }, 3000);
+        });
+
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
